@@ -1,7 +1,7 @@
 {
   "name": "com.aurix.net",
   "displayName": "Aurix Net",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "unity": "2022.3",
   "description": "Aurix Net client: rooms, relay events, server-authoritative sync and deterministic lockstep over QUIC/WebSocket.",
   "license": "Apache-2.0",

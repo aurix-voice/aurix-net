@@ -1,7 +1,7 @@
 {
   "FileVersion": 3,
   "Version": 1,
-  "VersionName": "0.1.0",
+  "VersionName": "0.2.0",
   "FriendlyName": "Aurix Net",
   "Description": "Aurix Net for Unreal: an Unreal NetDriver over Aurix relay rooms (QUIC datagrams, WebSocket fallback) so the engine's own replication and RPCs run through Aurix cells without a public server, plus a Blueprint subsystem for rooms, grants, matchmaking and room events. Wraps the libaurix_net C ABI.",
   "Category": "Networking",

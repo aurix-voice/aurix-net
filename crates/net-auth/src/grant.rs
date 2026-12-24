@@ -65,9 +65,11 @@ impl GrantSigner {
 
     pub fn with_previous(secret: &str, previous: Option<&str>, ttl_secs: u64) -> Self {
         Self {
-            enc: EncodingKey::from_secret(secret.as_bytes()),
-            dec: DecodingKey::from_secret(secret.as_bytes()),
-            prev: previous.map(|p| DecodingKey::from_secret(p.as_bytes())),
+            enc: EncodingKey::from_secret(secret.as_bytes()).expect("non-empty grant secret"),
+            dec: DecodingKey::from_secret(secret.as_bytes()).expect("non-empty grant secret"),
+            prev: previous.filter(|p| !p.is_empty()).map(|p| {
+                DecodingKey::from_secret(p.as_bytes()).expect("non-empty previous grant secret")
+            }),
             ttl_secs: ttl_secs as i64,
         }
     }

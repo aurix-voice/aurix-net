@@ -291,6 +291,11 @@ impl NetConfig {
     }
 
     fn validate(&self) -> Result<()> {
+        if self.auth.grant_secret.is_empty() {
+            return Err(NetError::Config(
+                "auth.grant_secret must not be empty".into(),
+            ));
+        }
         if self.server.environment != "development"
             && (self.auth.grant_secret.len() < 32 || self.auth.grant_secret.starts_with("dev-only"))
         {

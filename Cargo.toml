@@ -30,7 +30,7 @@ members = [
 
 [workspace.package]
 rust-version = "1.95"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 repository = "https://github.com/aurix-voice/aurix-net"
@@ -55,7 +55,7 @@ config = "0.15"
 clap = { version = "4.5", features = ["derive", "env"] }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "derive", "macros", "tls-rustls-ring-native-roots", "postgres", "uuid", "time", "json", "migrate"] }
 redis = { version = "1.8", features = ["tokio-comp", "connection-manager", "tokio-rustls-comp", "tls-rustls-webpki-roots"] }
-jsonwebtoken = { version = "11.1", features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring", "log"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
 rustls-pki-types = "1"
