@@ -5,7 +5,7 @@ versions follow SemVer. Nodes of one deployment run the same minor version; the 
 image, the `sbom` artifact and this file's entry are produced from the tagged commit
 ([release checklist](docs/release-checklist.md)).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-24
 
 ### Added
 - Web: `Client.off(event, listener)` takes off a listener `on` put on; there was no way to. It
@@ -197,6 +197,8 @@ image, the `sbom` artifact and this file's entry are produced from the tagged co
   results no longer carry the room name as `MAPNAME`.
 
 ### Fixed
+- Update Rust dependencies to versions accepted by the current supply-chain checks.
+- Allow the operator alert test to wait for a timed-out Redis leadership lease after a node exits.
 - Every client: text a game hands over as a message went to the node as it was. In C# text
   that was not JSON made a join or an `rpc` wait out its timeout, and a `mode` or a cache
   operation with a quote in it became fields of the message; in every client a join given a

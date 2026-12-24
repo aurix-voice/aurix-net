@@ -126,9 +126,11 @@ async fn operator_is_alerted_of_a_project_with_unreadable_stored_limits() {
     }
     assert_eq!(turned_away["total"], json!({"invalid_limits": 1}));
 
+    // A node killed by a previous test can hold the Redis leader lock for 90 s.
+    // Allow the next 30 s alert cycle and a few seconds for webhook delivery.
     let asked = Instant::now();
     let alert = loop {
-        let left = Duration::from_secs(45)
+        let left = Duration::from_secs(125)
             .checked_sub(asked.elapsed())
             .expect("an alert of the unreadable limits");
         match sink.poll(left).await {
